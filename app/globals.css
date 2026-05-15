@@ -1,0 +1,298 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #171717;
+  background: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin-bottom: 2rem;
+  letter-spacing: -0.025em;
+}
+
+/* --- Penguin --- */
+
+.penguin-container {
+  position: relative;
+  animation: bounce 0.5s ease-in-out infinite alternate;
+}
+
+.penguin {
+  width: 160px;
+  height: 200px;
+  position: relative;
+}
+
+/* Body */
+.penguin-body {
+  width: 120px;
+  height: 150px;
+  background: #1a1a2e;
+  border-radius: 60px 60px 50px 50px;
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Belly */
+.penguin-belly {
+  width: 80px;
+  height: 100px;
+  background: #f8fafc;
+  border-radius: 50px 50px 40px 40px;
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Head */
+.penguin-head {
+  width: 100px;
+  height: 90px;
+  background: #1a1a2e;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Eyes */
+.penguin-eye {
+  width: 20px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 35px;
+}
+
+.penguin-eye::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: #1a1a2e;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  left: 5px;
+}
+
+.penguin-eye.left {
+  left: 25px;
+}
+
+.penguin-eye.right {
+  right: 25px;
+}
+
+/* Beak */
+.penguin-beak {
+  width: 20px;
+  height: 12px;
+  background: #f59e0b;
+  border-radius: 0 0 10px 10px;
+  position: absolute;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Wings */
+.penguin-wing {
+  width: 30px;
+  height: 80px;
+  background: #1a1a2e;
+  border-radius: 20px;
+  position: absolute;
+  top: 60px;
+}
+
+.penguin-wing.left {
+  left: -5px;
+  transform-origin: top center;
+  animation: flap-left 0.5s ease-in-out infinite alternate;
+}
+
+.penguin-wing.right {
+  right: -5px;
+  transform-origin: top center;
+  animation: flap-right 0.5s ease-in-out infinite alternate;
+}
+
+/* Feet */
+.penguin-foot {
+  width: 35px;
+  height: 15px;
+  background: #f59e0b;
+  border-radius: 0 0 15px 15px;
+  position: absolute;
+  bottom: 0;
+}
+
+.penguin-foot.left {
+  left: 35px;
+  animation: tap-left 0.25s ease-in-out infinite alternate;
+}
+
+.penguin-foot.right {
+  right: 35px;
+  animation: tap-right 0.25s ease-in-out infinite alternate-reverse;
+}
+
+/* --- Dance Floor --- */
+
+.dance-floor {
+  width: 300px;
+  height: 20px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #a855f7, #6366f1);
+  background-size: 200% 100%;
+  border-radius: 10px;
+  margin-top: 1rem;
+  animation: shimmer 2s linear infinite;
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+}
+
+/* --- Music Notes --- */
+
+.notes {
+  position: absolute;
+  top: 20%;
+  width: 100%;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0;
+  animation: float-note 2s ease-out infinite;
+}
+
+.note:nth-child(1) {
+  left: 30%;
+  animation-delay: 0s;
+}
+
+.note:nth-child(2) {
+  left: 60%;
+  animation-delay: 0.5s;
+}
+
+.note:nth-child(3) {
+  left: 45%;
+  animation-delay: 1s;
+}
+
+.note:nth-child(4) {
+  left: 70%;
+  animation-delay: 1.5s;
+}
+
+.note:nth-child(5) {
+  left: 25%;
+  animation-delay: 0.75s;
+}
+
+/* --- Snowflake badge --- */
+
+.badge {
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  color: #64748b;
+  text-align: center;
+}
+
+/* --- Animations --- */
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes flap-left {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-30deg);
+  }
+}
+
+@keyframes flap-right {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(30deg);
+  }
+}
+
+@keyframes tap-left {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes tap-right {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes float-note {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scale(1.2) rotate(15deg);
+  }
+}

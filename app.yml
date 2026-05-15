@@ -1,0 +1,11 @@
+profile:
+  label: "Dancing Penguin"
+  description: "A fun dancing penguin app deployed on Snowflake"
+  icon: public/icon.svg
+
+install:
+  commands:
+    - ["npm", "ci", "--include=dev"]
+
+run:
+  command: ["node", ".next/standalone/server.js"]

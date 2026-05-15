@@ -1,0 +1,31 @@
+definition_version: "2"
+
+entities:
+  dancing_penguin:
+    type: snowflake-app
+    identifier:
+      name: DANCING_PENGUIN
+      database: APPS
+      schema: PUBLIC
+    artifacts:
+      - src: ./*
+        dest: ./
+        ignore:
+          - node_modules
+          - .env*
+          - __pycache__
+          - "*.pyc"
+          - .next
+          - .git
+          - snowflake.log
+
+    query_warehouse: APP_WAREHOUSE
+    build_compute_pool:
+      name: SNOW_APPS_DEFAULT_COMPUTE_POOL
+    service_compute_pool:
+      name: SNOW_APPS_DEFAULT_COMPUTE_POOL
+    build_eai:
+      name: APPS_BUILD_EAI
+    code_stage: DANCING_PENGUIN_CODE
+    artifact_repository:
+      name: IMAGE_REPO
